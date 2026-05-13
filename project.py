@@ -1,108 +1,121 @@
-#Develop a menu-driven Phonebook Application using Python dictionary to store contact details. 
-# The application should allow the user to perform basic operations like adding, searching, 
-# updating, deleting, and displaying contacts.
-contact={}
-search={}
-while True:
-    print("""===== PHONEBOOK MENU =====
-1. Add new contact
-2. Search contact
-3. Update contact
-4. Delete contact
-5. Display All Contacts
-6. Search by Number
-7. Rename contact
-8. Show recently searched contacts
-9. Delete all contacts
-10. Remove Specific contact
-11. Exit
-""")
-    choice=int(input("Enter your Choice: "))
-    if choice==1:
-        take=int(input("How many number Contact have: "))
-        name=input("Enter Name: ")
-        for i in range(take):
-            
-            if name not in contact:
-                contact[name]=[]
-            num=int(input(f"Enter {i+1} Number: "))
-            contact[name].append(num)
-            print(f"{i+1} Number Added Succesfully")
-        
-    elif choice==2: 
-        name=input("Enter Name: ")
-        if name in contact:
-            print(f"{name} is in contact")
-            print(f"{name}: {contact[name]}")
-            search[name]=contact[name]
-        else:
-            print(f"{name} not in contact")
+# Design a class Mobile with the following requirements:
 
-    elif choice==3:
-        name=input("Enter Name: ")
-        num=int(input("Enter Number: "))
-        if name in contact:
-            contact[name]=[num]
-            print("Contact Updated Succesfully")
-        else:
-            print("No Such Name in Contact")
+# The class should have a constructor to initialize:
+# brand (name of the mobile)
+# price (cost of the mobile)
+# an empty list ratings to store user ratings
 
-    elif choice==4:
-        name=input("Enter Name: ")
-        contact.pop(name,f"{name} not in contact")
-        print("Contact Deleted Succesfully")
+# Implement the following methods:
+# 1)apply_discount(percent)
+# Reduce the mobile price by the given discount percentage
 
-    elif choice==5:
-        for i in contact:
-            print(f"{i}: {contact[i]}")
+#  2)compare_price(other_mobile)
+# Compare the price of the current mobile with another mobile
+# Display whether it is costlier, cheaper, or equal
 
-    elif choice==6:
-        num=int(input("Enter Number: "))
-        for i in contact:
-             if num in contact[i]:
-                print("The Number is in Contact")
-                print(f"{i}:{contact[i]}")
-                break
-        else:
-            print("No Such Number in Contact")
+# 3)add_rating(rating)
+# Add a rating to the ratings
 
-    elif choice==7:
-        name=input("Enter old Name: ")
-        if name in contact:
-            name2=input("Enter new Name: ")
-            num=contact.pop(name)
-            contact[name2]=num
-            print("Contact Changed Succesfully")
-        else:
-             print("No Such Name in Contact")
-       
-    elif choice==8:
-        print("---- Recently Search Contact----")
-        for i in search:
-            print(f"{i}: {search[i]}")
+# 4) listavg_rating()
+# Calculate and return the average rating of the mobile
+# If no ratings are available, return 0
 
-    elif choice==9:
-        sure=input("Are you sure y/n: ")
-        if sure=="y":
-            print("contact deleted succesfully")
-            del(contact)
-        elif sure=="n":
-            print("Thank You")
-        else:
-            print("Enter Valid choice Only y/n ")
+# 5) show()
+# Display mobile details: brand, price, and ratings
 
-    elif choice==10:
-        name=input("Enter Name: ")
-        if name in contact:
-            num=int(input("Enter a number: "))
-            if num in contact[name]:
-                contact[name].remove(num)
-                print("Number Deleted Succesfully")
-            else:
-                print("No such Number in Contact")
-        else:
-            print("No such Name in Contact")
-            
-    elif choice==11:
-        print("Exiting The Program")
-        break
+#  Additional Requirement
+
+#  Create at least two mobile objects and:
+
+# Apply discount to one mobile
+# Compare prices between them
+# Add ratings
+# Display average rating
+
+'''
+import random
+class Mobile:
+    def __init__(self,name, price):
+        self.brand= name
+        self.price=price
+        self.rating=[]
+        self.ava=0
+    def discount(self):
+        self.discount=0
+        num=random.randint(5,20)
+        self.discount=self.price-self.price*num/100
+
+    def compare(self,obj):
+        print("------------------------------------")
+        if self.price>obj.price:
+            print(f"{obj.brand} has Low Market Price")
+        elif self.price<obj.price:
+            print(f"{self.price} has Low Market Price")
+        else: 
+            print("Both Have Same Price")
+        print("------------------------------------")
+    def rate(self):
+        for i in range(1,6):
+            rating=int(input(f"Enter {i} rating: "))
+            self.rating.append(rating)
+
+    def ava_rating(self):
+        self.ava=sum(self.rating)/len(self.rating)
+
+    def display(self):
+        print("------------------------------------")
+
+        print("Brand Name: ",self.brand)
+        print("Market Price: ",self.price)
+        print("Discounted Price: ",self.discount)
+        print("Rating: ",self.rating)
+        print("Avrage Rating: ", self.ava)
+
+        print("------------------------------------")
+name=input("Enter Brand of First Mobile: ")
+price=int(input("Enter Price Of First Mobile: "))
+obj=Mobile(name,price)
+obj.discount()
+obj.rate()
+obj.ava_rating()
+obj.display()
+name=input("Enter Brand of Second Mobile: ")
+price=int(input("Enter Price Of Second Mobile: "))
+obj1=Mobile(name,price)
+obj1=Mobile(name,price)
+obj1.discount()
+obj1.rate()
+obj1.ava_rating()
+obj1.display()
+
+ans=input("Do You Wnat TO Compare Mobile Phones ")
+if ans=="yes" or 'y':
+    obj.compare(obj1)
+elif ans=="no"or 'n':
+    print("Thank You")
+else:
+    print("Enter Valid Answer y/n")
+'''
+
+# create Complex class with instance veriable real and imaginary cerate a method as add_complex to 
+# add 2 complex number Sub_complex to substaract 2 complex number 
+
+class complex:
+    def __init__(self):
+        self.real=int(input("Enter Real number: "))
+        self.complex=int(input("Enter complex number: "))
+        self.op=input("Enter opretion(+ or -)")
+        self.re=0
+        self.img=0
+    def opration(self,obj):
+        if self.op=="+":
+            self.re=self.real+obj.real
+            self.img=self.complex+obj.complex
+            print(f"Result={self.re} + {self.img}i")
+        elif self.op=="-":
+            self.re=self.real-obj.real
+            self.img=self.complex-obj.complex
+            print(f"Result={self.re} + {self.img}i")
+obj=complex()
+obj1=complex()
+obj1.opration(obj)
